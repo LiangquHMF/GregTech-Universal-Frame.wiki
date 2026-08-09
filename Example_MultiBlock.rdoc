@@ -28,6 +28,12 @@
             GTCEu.id('block/multiblock/large_chemical_reactor')))
 
 == EnhanceableElectricMachine
+* Max_parallels = Base_parallels * 2 ^ ( CasingTier - 1 )
+* Duration = Base_Duration * ( 1 - ( PipeTier - 1 ) * 0.1 )
+* Energy_consumer = Base_Energy_consumer * ( 1 - ( FrameTier - 1 ) * 0.05 )
+* 最大并行数 = 初始并行数 × 2^(外壳等级-1)
+* 配方时长倍率 = 1 - (管道等级-1) × 0.1
+* 能耗倍率 = 1 - (框架等级-1) × 0.05
     event.create('kjs_enhanceable_electric', 'multiblock')
         .machine((holder) => new EnhanceableElectricMachine(holder, true, true))
         /*Builder(holder,useFrame,usePipe)：
@@ -68,4 +74,31 @@
             .build())
         .model(GTUFModels.createTieredMachineModel(
             GTCEu.id('block/casings/solid/machine_casing_solid_steel'),
+            GTCEu.id('block/multiblock/large_chemical_reactor')))
+
+== TierElectricParallelMachine
+* Max_parallels = Math.max(1, 2 * tier)
+     event.create('kjs_tier_parallel', 'multiblock')
+        .machine((holder) => new TierElectricParallelMachine(holder))
+        .rotationState(RotationState.ALL)                       
+        .appearanceBlock(GCYMBlocks.CASING_INDUSTRIAL_STEAM)    
+        .recipeType('forge_hammer')                             
+        .recipeModifier((machine, recipe) => TierElectricParallelMachine.recipeModifier(machine, recipe), true)
+        .addOutputLimit(ItemRecipeCapability.CAP, 1)           
+        .pattern(definition => FactoryBlockPattern.start()
+            .aisle('AAAAAA', 'ACCCCA', 'AAAAAA')
+            .aisle('AAAAAA', 'ADDDDA', 'AAAAAA')
+            .aisle('AAAAAA', 'ACACCA', 'AAAAAA')
+            .aisle('AAA###', 'AKA###', 'AAA###')
+            .where('#', Predicates.any())
+            .where('K', Predicates.controller(Predicates.blocks(definition.get())))
+            .where('D', Predicates.blocks('gtceu:bronze_gearbox'))
+            .where('C', Predicates.blocks('gtceu:frame_bronze'))
+            .where('A', Predicates.blocks('gtceu:industrial_steam_casing').setMinGlobalLimited(45)
+                .or(Predicates.abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
+                .or(Predicates.abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1))
+                .or(Predicates.abilities(PartAbility.INPUT_ENERGY).setExactLimit(1)))
+            .build())
+        .model(GTMachineModels.createWorkableCasingMachineModel(
+            GTCEu.id('block/casings/gcym/industrial_steam_casing'),
             GTCEu.id('block/multiblock/large_chemical_reactor')))
