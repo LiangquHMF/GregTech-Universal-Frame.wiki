@@ -102,3 +102,74 @@
         .model(GTMachineModels.createWorkableCasingMachineModel(
             GTCEu.id('block/casings/gcym/industrial_steam_casing'),
             GTCEu.id('block/multiblock/large_chemical_reactor')))
+
+== AdjustableSteamParallelMachine
+
+ event.create('kjs_adjustable_steam', 'multiblock')
+        .machine((holder) => new AdjustableSteamParallelMachine(
+            holder, GTRecipeTypes.MIXER_RECIPES, 64, 64, 0.5, true))
+       /* Builder(holder,RecipeType,Base_Parallels,Max_Parallels,Duration,GuiConfig)
+          Builder(holder,配方类型，初始并行数，最大并行数，配方时长倍率，并行数是否GUI可调)*/
+        .rotationState(RotationState.NON_Y_AXIS)
+        .appearanceBlock(GTBlocks.BRONZE_HULL)
+        .recipeType('mixer')
+        .pattern(definition => FactoryBlockPattern.start()
+            .aisle('#######', '#######', '#######', '#######', '#######', '#######')
+            .aisle('##A#A##', '##A#A##', '##CCC##', '##CCC##', '##CCC##', '#######')
+            .aisle('#######', '#######', '##CCC##', '##CDC##', '##CCC##', '#######')
+            .aisle('##A#A##', '##A#A##', '##CCC##', '##CDC##', '##CCC##', '#######')
+            .aisle('##BBB##', '#######', '#######', '###D###', '##BBB##', '#######')
+            .aisle('#BBBBB#', '##BBB##', '##BBB##', '##BDB##', '#BBBBB#', '##BBB##')
+            .aisle('BBEEEBB', '#BF#FB#', '#B###B#', '#BFDFB#', 'BBBBBBB', '#BGGGB#')
+            .aisle('BBEDEBB', '#G#D#G#', '#G#D#G#', '#G#D#G#', 'BBBBBBB', '#BGGGB#')
+            .aisle('BBEEEBB', '#BF#FB#', '#B###B#', '#BF#FB#', 'BBBBBBB', '#BGGGB#')
+            .aisle('#BBBBB#', '##BKB##', '##BGB##', '##BGB##', '#BBBBB#', '##BBB##')
+            .aisle('##BBB##', '#######', '#######', '#######', '##BBB##', '#######')
+            .where('K', Predicates.controller(Predicates.blocks(definition.get())))
+            .where('C', Predicates.blocks('gtceu:bronze_machine_casing').setMinGlobalLimited(20)
+                .or(Predicates.abilities(PartAbility.STEAM_IMPORT_ITEMS).setPreviewCount(1))
+                .or(Predicates.abilities(PartAbility.STEAM_EXPORT_ITEMS).setPreviewCount(1))
+                .or(Predicates.abilities(PartAbility.STEAM).setExactLimit(1))
+                .or(Predicates.abilities(PartAbility.EXPORT_FLUIDS))
+                .or(Predicates.abilities(PartAbility.IMPORT_FLUIDS)))
+            .where('B', Predicates.blocks('gtceu:steam_machine_casing'))
+            .where('A', Predicates.blocks('gtceu:frame_bronze'))
+            .where('F', Predicates.blocks('gtceu:bronze_gearbox'))
+            .where('D', Predicates.blocks('gtceu:bronze_pipe_casing'))
+            .where('E', Predicates.blocks('gtceu:bronze_firebox_casing'))
+            .where('G', Predicates.blocks('minecraft:glass'))
+            .where('#', Predicates.any())
+            .build())
+        .model(GTUFModels.createTieredSteamMachineModel(
+            GTCEu.id('block/casings/solid/machine_casing_bronze_plated_bricks'),
+            GTCEu.id('block/multiblock/large_chemical_reactor')))
+
+== EnhanceableSteamMachine
+* Max_Parallel = Base_Parallels * 4 ^ ( CasingTier - 1 )
+* Duration = Base_Duration ^ ( 1 - ( FrameTier - 1 ) * 0.1 )
+* 最大并行数 = 初始并行数 × 4 ^ ( 外壳等级 - 1 )
+* 实际配方时间 = 原始配方时间 ^ ( 1 - ( 框架等级 - 1 ) × 0.1 )
+ event.create('kjs_enhanceable_steam', 'multiblock')
+        .machine((holder) => new EnhanceableSteamMachine(holder, GTRecipeTypes.MIXER_RECIPES, 2))
+        //Base_Parallels = 2 (int) *初始并行数可调
+        .rotationState(RotationState.NON_Y_AXIS)
+        .appearanceBlock(GTBlocks.BRONZE_HULL)
+        .recipeType('mixer')
+        .pattern(definition => FactoryBlockPattern.start()
+            .aisle('AAAAAA', 'ACCCCA', 'AAAAAA')
+            .aisle('AAAAAA', 'ACCCCA', 'AAAAAA')
+            .aisle('AAAAAA', 'ACCCCA', 'AAAAAA')
+            .aisle('AAA###', 'AKA###', 'AAA###')
+            .where('#', Predicates.any())
+            .where('K', Predicates.controller(Predicates.blocks(definition.get())))
+            .where('C', GTUFPatternPredicates.SteamFrameTier())
+            .where('A', GTUFPatternPredicates.SteamCasingTier().setMinGlobalLimited(40)
+                .or(Predicates.abilities(PartAbility.STEAM_IMPORT_ITEMS).setPreviewCount(1))
+                .or(Predicates.abilities(PartAbility.STEAM_EXPORT_ITEMS).setPreviewCount(1))
+                .or(Predicates.abilities(PartAbility.STEAM).setExactLimit(1))
+                .or(Predicates.abilities(PartAbility.EXPORT_FLUIDS))
+                .or(Predicates.abilities(PartAbility.IMPORT_FLUIDS)))
+            .build())
+        .model(GTUFModels.createTieredSteamMachineModel(
+            GTCEu.id('block/casings/solid/machine_casing_bronze_plated_bricks'),
+            GTCEu.id('block/multiblock/large_chemical_reactor')))
