@@ -1,0 +1,17 @@
+ const EnhancedFluidHatchPartMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.part.EnhancedFluidHatchPartMachine')
+ const EnhancedParallelHatchPartMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.part.EnhancedParallelHatchPartMachine')
+ const IndustrialSteamHatchPartMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.part.IndustrialSteamHatchPartMachine')
+ const GTUF_Machines = Java.loadClass('com.liangqu.gtuf.common.data.GTUF_Machines')
+
+ const TierElectricParallelMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.electric.TierElectricParallelMachine')
+ const ConfigurableElectricParallelMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.electric.ConfigurableElectricParallelMachine')
+ const EnhanceableElectricMachine = Java.loadClass(com.liangqu.gtuf.common.machine.multiblock.electric.EnhanceableElectricMachine')
+
+ const GTUFPatternPredicates = Java.loadClass('com.liangqu.gtuf.api.pattern.GTUF_PatternPredicates')
+ const GTUFPartAbility = Java.loadClass('com.liangqu.gtuf.api.machine.multiblock.GTUF_PartAbility')
+ const GTUFModels = Java.loadClass('com.liangqu.gtuf.common.data.models.GTUFModels')
+ 
+
+ const AdjustableSteamParallelMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.steam.AdjustableSteamParallelMachine')
+ const EnhanceableSteamMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.steam.EnhanceableSteamMachine')
+ const IndustrialSteamMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.steam.IndustrialSteamMachine')
