@@ -5,7 +5,7 @@
 
  const TierElectricParallelMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.electric.TierElectricParallelMachine')
  const ConfigurableElectricParallelMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.electric.ConfigurableElectricParallelMachine')
- const EnhanceableElectricMachine = Java.loadClass(com.liangqu.gtuf.common.machine.multiblock.electric.EnhanceableElectricMachine')
+ const EnhanceableElectricMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.electric.EnhanceableElectricMachine')
 
  const GTUFPatternPredicates = Java.loadClass('com.liangqu.gtuf.api.pattern.GTUF_PatternPredicates')
  const GTUFPartAbility = Java.loadClass('com.liangqu.gtuf.api.machine.multiblock.GTUF_PartAbility')
