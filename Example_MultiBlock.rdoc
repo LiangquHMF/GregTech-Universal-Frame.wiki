@@ -126,7 +126,11 @@
             .aisle('#BBBBB#', '##BKB##', '##BGB##', '##BGB##', '#BBBBB#', '##BBB##')
             .aisle('##BBB##', '#######', '#######', '#######', '##BBB##', '#######')
             .where('K', Predicates.controller(Predicates.blocks(definition.get())))
-            .where('C', Predicates.blocks('gtceu:bronze_machine_casing').setMinGlobalLimited(20)
+            .where('C', GTUFPatternPredicates.Casing('minecraft:stone').setMinGlobalLimited(20)
+                /*
+                ⭐⭐⭐GTUF_PatternPredicates.Casing() – Applicable when .appearanceBlock does not match the block you intend to be replaced by hatches.
+                ⭐⭐⭐GTUF_PatternPredicates.Casing()：适用于当你的.appearanceBlock()与你期望被仓室替换的机械方块不同时。
+                */
                 .or(Predicates.abilities(PartAbility.STEAM_IMPORT_ITEMS).setPreviewCount(1))
                 .or(Predicates.abilities(PartAbility.STEAM_EXPORT_ITEMS).setPreviewCount(1))
                 .or(Predicates.abilities(PartAbility.STEAM).setExactLimit(1))
