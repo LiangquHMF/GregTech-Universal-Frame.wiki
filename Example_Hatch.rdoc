@@ -22,7 +22,8 @@
 == EnhancedParallelHatchPartMachine
 * Parallels = 2 ^ ( Tier - 1 + Max( 0 , Tier - IV ) )
 * 并行数 = 2 ^ ( 电压等级 - 1 + Max( 0 , 电压等级 - IV ) )
-  event.create('enhanced_parallel_hatch', 'custom')
+
+   event.create('enhanced_parallel_hatch', 'custom')
         .tiers(ELECTRIC_TIERS)
         .machine((holder, tier, tankScaling) => new EnhancedParallelHatchPartMachine(holder, tier))
         .definition((tier, builder) => builder
