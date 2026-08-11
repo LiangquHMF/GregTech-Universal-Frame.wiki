@@ -179,8 +179,8 @@
             GTCEu.id('block/multiblock/large_chemical_reactor')))
 
 == IndustrialSteamMachine
-* When use EnhancedParallelHatchPartMachine 1 mB Steam = 4 EU , with OC to MV
-* 当使用 EnhancedParallelHatchPartMachine 的蒸汽仓时，1 mB 蒸汽被转换为 4 EU， 且允许超频至 MV
+* When use IndustrialSteamHatchPartMachine 1 mB Steam = 4 EU , with OC to MV
+* 当使用 IndustrialSteamHatchPartMachine的蒸汽仓时，1 mB 蒸汽被转换为 4 EU， 且允许超频至 MV
  event.create('kjs_industrial_steam', 'multiblock')
         .machine((holder) => new IndustrialSteamMachine(holder, GTRecipeTypes.MIXER_RECIPES, 32))
         //Max_Parallels:32(int) 最大并行数32
