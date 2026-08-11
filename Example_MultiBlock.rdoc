@@ -79,7 +79,7 @@
 == TierElectricParallelMachine
 * Max_parallels = Math.max(1, 2 * tier)
      event.create('kjs_tier_parallel', 'multiblock')
-        .machine((holder) => new TierElectricParallelMachine(holder))
+        .machine((holder) => new TierElectricParallelMachine(holder,2))
         .rotationState(RotationState.ALL)                       
         .appearanceBlock(GCYMBlocks.CASING_INDUSTRIAL_STEAM)    
         .recipeType('forge_hammer')                             
