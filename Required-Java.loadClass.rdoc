@@ -15,3 +15,19 @@
  const AdjustableSteamParallelMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.steam.AdjustableSteamParallelMachine')
  const EnhanceableSteamMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.steam.EnhanceableSteamMachine')
  const IndustrialSteamMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.steam.IndustrialSteamMachine')
+
+ const EnhancedLargeBoilerMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.steam.EnhancedLargeBoilerMachine')
+ const EnhancedDistillationTowerMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.electric.EnhancedDistillationTowerMachine')
+ const EnhancedFluidDrillMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.electric.EnhancedFluidDrillMachine')
+ const EnhancedLargeMinerMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.electric.EnhancedLargeMinerMachine')
+ 
+ const GTCEuAPI = Java.loadClass('com.gregtechceu.gtceu.api.GTCEuAPI')
+ const MaterialPropertyKeys = Java.loadClass('com.liangqu.gtuf.api.data.material.GTUF_MaterialPropertyKeys')
+ const PressurePipeProperties = Java.loadClass('com.liangqu.gtuf.api.data.material.PressurePipeProperties')
+ const registry = GTCEuAPI.materialManager.getRegistry('gtceu')
+ 
+ const PressureHatchPartMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.part.PressureHatchPartMachine')
+ const PressureMultiblockMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.electric.PressureMultiblockMachine')
+
+ const EnergySavingHatchPartMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.part.EnergySavingHatchPartMachine')
+ const EnhancedCoilElectricMachine = Java.loadClass('com.liangqu.gtuf.common.machine.multiblock.electric.EnhancedCoilElectricMachine')
