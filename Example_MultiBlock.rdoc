@@ -358,3 +358,26 @@
         .model(GTUFModels.createTieredMachineModel(
             GTCEu.id('block/casings/solid/machine_casing_solid_steel'),
             GTCEu.id('block/multiblock/large_chemical_reactor')))
+==EnhancedLargeBoilerMachine
+  event.create('enhanced_boiler_test', 'multiblock')
+        .machine((holder) => new EnhancedLargeBoilerMachine(holder, 1000, 10, 4, 2.0))
+        //Builder(holder,Temp,heatSpeed,Parallel,durationMultiplier)
+        //Builder(holder,温度上限，温度上升速度，并行，时长倍率)
+        .rotationState(RotationState.ALL)
+        .appearanceBlock(GTBlocks.CASING_STEEL_SOLID)
+        .recipeType('enhanced_boiler_fuel')
+        .recipeModifier((machine, recipe) => EnhancedLargeBoilerMachine.recipeModifier(machine, recipe), true)
+        .pattern(definition => FactoryBlockPattern.start()
+            .aisle('AAAAA', 'A###A', 'AAAAA')
+            .aisle('AAAAA', 'A###A', 'AAAAA')
+            .aisle('AA###', 'AK###', 'AA###')
+            .where('#', Predicates.any())
+            .where('K', Predicates.controller(Predicates.blocks(definition.get())))
+            .where('A', Predicates.blocks('gtceu:steel_machine_casing')
+                .or(Predicates.abilities(PartAbility.IMPORT_ITEMS))   // 燃料
+                .or(Predicates.abilities(PartAbility.IMPORT_FLUIDS))  // 水
+                .or(Predicates.abilities(PartAbility.EXPORT_FLUIDS))) // 蒸汽
+            .build())
+        .model(GTUFModels.createTieredMachineModel(
+            GTCEu.id('block/casings/solid/machine_casing_solid_steel'),
+            GTCEu.id('block/multiblock/large_chemical_reactor'))) //
