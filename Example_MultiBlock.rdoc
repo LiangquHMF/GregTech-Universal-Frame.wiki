@@ -1,7 +1,7 @@
 == ConfigurableElectricParallelMachine
 * Begining from V1.1.0-Beta1 ：energyMultiplier and durationMultiplier are now configurable.
 * 从 V1.1.0-Beta1 开始：能耗倍率和时长倍率可以配置。
-  event.create('kjs_config_parallel', 'multiblock')
+   event.create('kjs_config_parallel', 'multiblock')
         .machine((holder) => new ConfigurableElectricParallelMachine(holder, 32))
         //Builder(holder, maxParallel, energyMultiplier, durationMultiplier)
         //Builder(holder,最大并行，能耗倍率，时长倍率)
@@ -35,7 +35,7 @@
 * 最大并行数 = 初始并行数 × 2^(外壳等级-1)
 * 配方时长倍率 = 1 - (管道等级-1) × 0.1
 * 能耗倍率 = 1 - (框架等级-1) × 0.05
-    event.create('kjs_enhanceable_electric', 'multiblock')
+     event.create('kjs_enhanceable_electric', 'multiblock')
         .machine((holder) => new EnhanceableElectricMachine(holder, true, true))
         /*Builder(holder,useFrame,usePipe)：
           useFrame-When set to true, enables the frame tier mechanism.
@@ -111,7 +111,7 @@
 
 == AdjustableSteamParallelMachine
 
- event.create('kjs_adjustable_steam', 'multiblock')
+   event.create('kjs_adjustable_steam', 'multiblock')
         .machine((holder) => new AdjustableSteamParallelMachine(
             holder, GTRecipeTypes.MIXER_RECIPES, 64, 64, 0.5, true))
        /* Builder(holder,RecipeType,Base_Parallels,Max_Parallels,Duration,GuiConfig)
@@ -159,7 +159,7 @@
 * Duration = Base_Duration ^ ( 1 - ( FrameTier - 1 ) * 0.1 )
 * 最大并行数 = 初始并行数 × 4 ^ ( 外壳等级 - 1 )
 * 实际配方时间 = 原始配方时间 ^ ( 1 - ( 框架等级 - 1 ) × 0.1 )
- event.create('kjs_enhanceable_steam', 'multiblock')
+   event.create('kjs_enhanceable_steam', 'multiblock')
         .machine((holder) => new EnhanceableSteamMachine(holder, GTRecipeTypes.MIXER_RECIPES, 2))
         //Base_Parallels = 2 (int) *初始并行数可调
         .rotationState(RotationState.NON_Y_AXIS)
@@ -187,7 +187,7 @@
 == IndustrialSteamMachine
 * When use IndustrialSteamHatchPartMachine 1 mB Steam = 4 EU , with OC to MV
 * 当使用 IndustrialSteamHatchPartMachine的蒸汽仓时，1 mB 蒸汽被转换为 4 EU， 且允许超频至 MV
- event.create('kjs_industrial_steam', 'multiblock')
+   event.create('kjs_industrial_steam', 'multiblock')
         .machine((holder) => new IndustrialSteamMachine(holder, GTRecipeTypes.MIXER_RECIPES, 32))
         //Max_Parallels:32(int) 最大并行数32
         .rotationState(RotationState.NON_Y_AXIS)
@@ -219,7 +219,7 @@
 * 最大并行数 = 起始并行数 + 线圈等级 * 并行倍率
 * 配方时长 = 1 - 线圈等级 * 时长倍率
 * 配方能耗 = 1 - 线圈等级 * 能耗倍率
- event.create('kjs_coil_enhance', 'multiblock')
+   event.create('kjs_coil_enhance', 'multiblock')
         .machine((holder) => new EnhancedCoilElectricMachine(holder, 4, 0.1, 8.0, 0.05, true))
       //Builder(holder,baseParallel,DurationMultiplier,ParallelMultiplier,EnergyMultiplier,POC/NPOC)
       //Builder(holder,初始并行，时长倍率，并行倍率，能耗倍率，完美超频/非完美超频)
@@ -248,7 +248,7 @@
             GTCEu.id('block/multiblock/large_chemical_reactor')))
 
 == EnhancedDistillationTowerMachine
- event.create('gtuf_distillation_tower', 'multiblock')
+   event.create('gtuf_distillation_tower', 'multiblock')
         .machine((holder) => new EnhancedDistillationTowerMachine(holder, 1, 4, 0.75, 0.8))
         //Builder(holder,yOffest,Parallel,DurationMultiplier,EnergyMultiplier)
         //Builder(holder,输出起始层数，并行数，时长倍率，能耗倍率)
@@ -275,7 +275,7 @@
             GTCEu.id('block/casings/solid/machine_casing_clean_stainless_steel'),
             GTCEu.id('block/multiblock/distillation_tower')))
 == EnhancedFluidDrillMachine
-  event.create('gtuf_fluid_drilling_rig', 'multiblock')
+    event.create('gtuf_fluid_drilling_rig', 'multiblock')
         .machine((holder) => new EnhancedFluidDrillMachine(holder, 4, 2, 0.75, 1.0))
         //Builder(holder,Tier,Parallel,DurationMultiplier,EnergyMultiplier)
         //Builder(holder,电压等级,并行数,时长倍率,能耗倍率)
@@ -295,7 +295,7 @@
         .workableCasingModel(GTCEu.id('block/casings/solid/machine_casing_robust_tungstensteel'),
             GTCEu.id('block/multiblock/fluid_drilling_rig'))
 == EnhancedLargeMinerMachine
- event.create('gtuf_large_miner', 'multiblock')
+   event.create('gtuf_large_miner', 'multiblock')
         .machine((holder) => new EnhancedLargeMinerMachine(holder, 5, 12, 5, 5, 5, 3, 1.0, 0.9))
         //Builder(holder,Tier,speed,maximumChunkDiameter,fortune,drillingFluidConsumePerTick,Parallel,DurationMultiplier,Energy Multiplier)
         //Builder(holder,电压等级，速率，直径，时运等级，钻井液消耗速率，并行，时长倍率，能耗倍率)
@@ -331,7 +331,7 @@
 * 最终下限 = max(0.1,  基础下限 ÷ toleranceMultiplier )
 * 基础上限 = 400 + (玻璃等级−1) × 200
 * 基础下限 = max(0.1,  50 − (玻璃等级−1) × 10 )
-  event.create('pressure_test', 'multiblock')
+    event.create('pressure_test', 'multiblock')
         .machine((holder) => new PressureMultiblockMachine(holder, 1, 1, 1, 2, 1.5))
         //Builder(holder,maxParallel, durationMultiplier, energyMultiplier, relaxMultiplier, toleranceMultiplier)
         //Builder(holder,最大并行，时长倍率，能耗倍率，回归倍率，耐压倍率)
