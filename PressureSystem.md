@@ -20,8 +20,8 @@ Pressure Hatches are ports that mediate pressure connectivity between different 
 Pressure pipes serve as the medium for connecting different pressure hatches. Like pressure hatches, they do not store pressure data themselves.  
 ## Registration
 For pressure hatch registration, see: [Wiki-Example_Hatch-pressurehatchpartmachine](https://github.com/LiangquHMF/GregTech-Universal-Frame/wiki/Example_Hatch#pressurehatchpartmachine);   
-for pressure pipe registration, see: -----;   
-for pressure‑related recipe registration, see: ----- .
+for pressure pipe registration, see: [Wiki-PressurePipe](https://github.com/LiangquHMF/GregTech-Universal-Frame/wiki/Example_PressurePipe);   
+for pressure‑related recipe registration, see: [Wiki-PressureRecipe](https://github.com/LiangquHMF/GregTech-Universal-Frame/wiki/Example_Recipe) .
 
 
 
