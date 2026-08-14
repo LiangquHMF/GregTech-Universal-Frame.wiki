@@ -65,3 +65,38 @@
             .workableTieredHullModel(GTCEu.id('block/machines/parallel_hatch_mk4'))
             .tooltips(Component.translatable('gtuf.machine.thread_hatch.tooltip', 1 << (tier - 6)),
                 Component.translatable('gtceu.part_sharing.disabled')))
+
+== EnergySavingHatchPartMachine
+* EnergySaving = 100% - ( 5 * Tier * EnergySavingMultiplier )
+* 节能值 = 100% - ( 5 * 电压等级 * 节能倍率 )
+* EnergySavingMultiplier can be adjusted in the config.
+* 节能倍率 可以在 config 中进行调整。
+* Optimal strategy: when multiple Energy Saving Hatches are installed on the same multiblock, only the highest‑tier hatch takes effect.
+* 最优策略：当多个节能仓安装在同一个多方块结构上时，仅等级最高的节能仓生效，而非倍乘
+ event.create('energy_saving_hatch', 'custom')
+        .tiers(ENERGY_SAVING_TIERS)
+        .machine((holder, tier, tankScaling) => new EnergySavingHatchPartMachine(holder, tier))
+        .definition((tier, builder) => builder
+            .langValue(GTValues.VNF[tier] + ' Energy Saving Hatch')
+            .rotationState(RotationState.ALL)
+            .abilities(GTUFPartAbility.ENERGY_SAVING)
+            .workableTieredHullModel(GTCEu.id('block/machines/parallel_hatch_mk4'))
+            .tooltips(Component.translatable('gtuf.machine.energy_saving_hatch.tooltip',
+                    Math.round((1.0 - EnergySavingHatchPartMachine.getEnergyMultiplier(tier)) * 100)),
+                Component.translatable('gtceu.part_sharing.disabled')))
+
+== PressureHatchPartMachine
+* PressureHatch is port that mediate pressure connectivity between different multiblocks. They do not store pressure data themselves, and their voltage tier does not affect their pressure‑related values.
+* 压力仓是介导不同多方块结构间压力连通的端口，本身不存储压力数据，电压等级并不对其数值具有影响。
+ event.create('pressure_hatch', 'custom')
+        .tiers(PRESSURE_TIERS)
+        .machine((holder, tier, tankScaling) => new PressureHatchPartMachine(holder, tier))
+        .definition((tier, builder) => builder
+            .langValue(GTValues.VNF[tier] + ' Pressure Hatch')
+            .rotationState(RotationState.ALL)
+            .abilities(GTUFPartAbility.PRESSURE)
+            .workableTieredHullModel(GTCEu.id('block/machines/parallel_hatch_mk4'))
+            .tooltips(Component.translatable('gtuf.machine.pressure_hatch.tooltip'),
+                Component.translatable('gtceu.part_sharing.disabled')))
+
+
