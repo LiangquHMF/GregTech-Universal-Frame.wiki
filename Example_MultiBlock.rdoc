@@ -2,7 +2,7 @@
 * Begining from V1.1.0-Beta1 ：energyMultiplier and durationMultiplier are now configurable.
 * 从 V1.1.0-Beta1 开始：能耗倍率和时长倍率可以配置。
    event.create('kjs_config_parallel', 'multiblock')
-        .machine((holder) => new ConfigurableElectricParallelMachine(holder, 32))
+        .machine((holder) => new ConfigurableElectricParallelMachine(holder, 32,0.5,0.5))
         //Builder(holder, maxParallel, energyMultiplier, durationMultiplier)
         //Builder(holder,最大并行，能耗倍率，时长倍率)
         .rotationState(RotationState.ALL)
