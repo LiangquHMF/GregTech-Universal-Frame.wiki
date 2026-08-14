@@ -1,9 +1,10 @@
 == ConfigurableElectricParallelMachine
-
+* Begining from V1.1.0-Beta1 ：energyMultiplier and durationMultiplier are now configurable.
+* 从 V1.1.0-Beta1 开始：能耗倍率和时长倍率可以配置。
   event.create('kjs_config_parallel', 'multiblock')
         .machine((holder) => new ConfigurableElectricParallelMachine(holder, 32))
-        //32 -> Max_Parallels(int)
-        //32 -> 设置最大并行数（int）
+        //Builder(holder, maxParallel, energyMultiplier, durationMultiplier)
+        //Builder(holder,最大并行，能耗倍率，时长倍率)
         .rotationState(RotationState.ALL)
         .appearanceBlock(GCYMBlocks.CASING_INDUSTRIAL_STEAM)
         .recipeType('forge_hammer')
@@ -77,9 +78,14 @@
             GTCEu.id('block/multiblock/large_chemical_reactor')))
 
 == TierElectricParallelMachine
-* Max_parallels = Math.max(1, 2 * tier)
+* Begining from V1.1.0-Beta1 ：energyMultiplier and durationMultiplier are now configurable.
+* 从 V1.1.0-Beta1 开始：能耗倍率和时长倍率可以配置。
+* Max_parallels = Math.max(1,parallelMultiplier  * tier)
+* 最大并行数 = Math.max(1,并行倍率 * 电压等级)
      event.create('kjs_tier_parallel', 'multiblock')
-        .machine((holder) => new TierElectricParallelMachine(holder,2))
+        .machine((holder) => new TierElectricParallelMachine(holder,2,0.5,0.5))
+        //Builder(holder,parallelMultiplier,durationMultiplier,energyMultiplier)
+        //Builder(holder,并行倍率，时长倍率，能耗倍率)
         .rotationState(RotationState.ALL)                       
         .appearanceBlock(GCYMBlocks.CASING_INDUSTRIAL_STEAM)    
         .recipeType('forge_hammer')                             
@@ -204,4 +210,151 @@
             .build())
         .model(GTUFModels.createTieredSteamMachineModel(
             GTCEu.id('block/casings/solid/machine_casing_bronze_plated_bricks'),
+            GTCEu.id('block/multiblock/large_chemical_reactor')))
+
+== EnhancedCoilElectricMachine
+* MaxParallel = BaseParallel + CoilTier * ParallelMultiplier
+* Duration = 1 - CoilTier * DurationMultiplier
+* Energy = 1 - CoilTier * EnergyMultiplier
+* 最大并行数 = 起始并行数 + 线圈等级 * 并行倍率
+* 配方时长 = 1 - 线圈等级 * 时长倍率
+* 配方能耗 = 1 - 线圈等级 * 能耗倍率
+ event.create('kjs_coil_enhance', 'multiblock')
+        .machine((holder) => new EnhancedCoilElectricMachine(holder, 4, 0.1, 8.0, 0.05, true))
+      //Builder(holder,baseParallel,DurationMultiplier,ParallelMultiplier,EnergyMultiplier,POC/NPOC)
+      //Builder(holder,初始并行，时长倍率，并行倍率，能耗倍率，完美超频/非完美超频)
+        .rotationState(RotationState.ALL)
+        .appearanceBlock(GTBlocks.CASING_STEEL_SOLID)
+        .recipeType('test_recipetype')
+        .recipeModifier((machine, recipe) => EnhancedCoilElectricMachine.recipeModifier(machine, recipe)), true)
+        .addOutputLimit(ItemRecipeCapability.CAP, 1)
+        .pattern(definition => FactoryBlockPattern.start()
+            .aisle('AAAAAA', 'ACCCCA', 'AAAAAA')
+            .aisle('AAAAAA', 'ACCCCA', 'AAAAAA')
+            .aisle('AAAAAA', 'ACCCCA', 'AAAAAA')
+            .aisle('AAA###', 'AKA###', 'AAA###')
+            .where('#', Predicates.any())
+            .where('K', Predicates.controller(Predicates.blocks(definition.get())))
+            .where('C', Predicates.heatingCoils())
+            .where('A', Predicates.blocks('gtceu:industrial_steam_casing').setMinGlobalLimited(10)
+                .or(Predicates.abilities(PartAbility.EXPORT_FLUIDS).setPreviewCount(1))
+                .or(Predicates.abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1))
+                .or(Predicates.abilities(PartAbility.INPUT_ENERGY).setExactLimit(1))
+                .or(Predicates.abilities(PartAbility.PARALLEL_HATCH).setExactLimit(1))
+                .or(Predicates.abilities(GTUFPartAbility.THREAD_HATCH).setExactLimit(1)))
+            .build())
+        .model(GTUFModels.createTieredMachineModel(
+            GTCEu.id('block/casings/solid/machine_casing_solid_steel'),
+            GTCEu.id('block/multiblock/large_chemical_reactor')))
+
+== EnhancedDistillationTowerMachine
+ event.create('gtuf_distillation_tower', 'multiblock')
+        .machine((holder) => new EnhancedDistillationTowerMachine(holder, 1, 4, 0.75, 0.8))
+        //Builder(holder,yOffest,Parallel,DurationMultiplier,EnergyMultiplier)
+        //Builder(holder,输出起始层数，并行数，时长倍率，能耗倍率)
+        .rotationState(RotationState.ALL)
+        .appearanceBlock(GTBlocks.CASING_STAINLESS_CLEAN)
+        .recipeType('distillation_tower')
+        .recipeModifier((machine, recipe) =>  
+ EnhancedDistillationTowerMachine.recipeModifier(machine, recipe), true)
+        .pattern(definition => FactoryBlockPattern.start()
+            .aisle('YSY', 'YYY', 'YYY')
+            .aisle('XXX', 'X#X', 'XXX')
+            .aisle('XXX', 'XXX', 'XXX')
+            .where('#', Predicates.any())
+            .where('S', Predicates.controller(Predicates.blocks(definition.get())))
+            .where('Y', Predicates.blocks('gtceu:clean_machine_casing')
+                .or(Predicates.abilities(PartAbility.EXPORT_ITEMS).setMaxGlobalLimited(1))
+                .or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMinGlobalLimited(1).setMaxGlobalLimited(2))
+                .or(Predicates.abilities(PartAbility.IMPORT_FLUIDS).setExactLimit(1))
+                .or(Predicates.abilities(PartAbility.EXPORT_FLUIDS).setPreviewCount(1)))
+            .where('X', Predicates.blocks('gtceu:clean_machine_casing')
+                .or(Predicates.abilities(PartAbility.EXPORT_FLUIDS).setPreviewCount(1)))
+            .build())
+        .model(GTMachineModels.createWorkableCasingMachineModel(
+            GTCEu.id('block/casings/solid/machine_casing_clean_stainless_steel'),
+            GTCEu.id('block/multiblock/distillation_tower')))
+== EnhancedFluidDrillMachine
+  event.create('gtuf_fluid_drilling_rig', 'multiblock')
+        .machine((holder) => new EnhancedFluidDrillMachine(holder, 4, 2, 0.75, 1.0))
+        //Builder(holder,Tier,Parallel,DurationMultiplier,EnergyMultiplier)
+        //Builder(holder,电压等级,并行数,时长倍率,能耗倍率)
+        .rotationState(RotationState.ALL)
+        .appearanceBlock(GTBlocks.CASING_TUNGSTENSTEEL_ROBUST)
+        .recipeType('dummy')
+        .pattern(definition => FactoryBlockPattern.start()
+            .aisle('XXX', '###', '###')
+            .aisle('XXX', '#X#', '###')
+            .aisle('XSX', '###', '###')
+            .where('#', Predicates.any())
+            .where('S', Predicates.controller(Predicates.blocks(definition.get())))
+            .where('X', Predicates.blocks('gtceu:robust_machine_casing')
+                .or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMinGlobalLimited(1).setMaxGlobalLimited(2))
+                .or(Predicates.abilities(PartAbility.EXPORT_FLUIDS).setMaxGlobalLimited(1)))
+            .build())
+        .workableCasingModel(GTCEu.id('block/casings/solid/machine_casing_robust_tungstensteel'),
+            GTCEu.id('block/multiblock/fluid_drilling_rig'))
+== EnhancedLargeMinerMachine
+ event.create('gtuf_large_miner', 'multiblock')
+        .machine((holder) => new EnhancedLargeMinerMachine(holder, 5, 12, 5, 5, 5, 3, 1.0, 0.9))
+        //Builder(holder,Tier,speed,maximumChunkDiameter,fortune,drillingFluidConsumePerTick,Parallel,DurationMultiplier,Energy Multiplier)
+        //Builder(holder,电压等级，速率，直径，时运等级，钻井液消耗速率，并行，时长倍率，能耗倍率)
+        .rotationState(RotationState.NON_Y_AXIS)
+        .appearanceBlock(GTBlocks.CASING_TITANIUM_STABLE)
+        .recipeType('macerator')
+        .pattern(definition => FactoryBlockPattern.start()
+            .aisle('XXX', '###', '###')
+            .aisle('XXX', '#C#', '###')
+            .aisle('XSX', '###', '###')
+            .where('#', Predicates.any())
+            .where('S', Predicates.controller(Predicates.blocks(definition.get())))
+            .where('C', Predicates.blocks('gtceu:stable_machine_casing'))
+            .where('X', Predicates.blocks('gtceu:stable_machine_casing')
+                .or(Predicates.abilities(PartAbility.EXPORT_ITEMS).setExactLimit(1).setPreviewCount(1))
+                .or(Predicates.abilities(PartAbility.IMPORT_FLUIDS).setExactLimit(1).setPreviewCount(1))
+                .or(Predicates.abilities(PartAbility.INPUT_ENERGY).setMinGlobalLimited(1)
+                    .setMaxGlobalLimited(2).setPreviewCount(1)))
+            .build())
+        .model(GTMachineModels.createWorkableCasingMachineModel(
+            GTCEu.id('block/casings/solid/machine_casing_stable_titanium'),
+            GTCEu.id('block/multiblock/large_miner')))
+ 
+==  PressureMultiblockMachine
+* Mechanism Pressure ：https://github.com/LiangquHMF/GregTech-Universal-Frame/wiki/PressureSystem
+* RelaxRate = 0.1 / CasingTier * relaxMultiplier
+* 回归速率 = 0.1 / 外壳等级 * 回归倍率
+* Final upper bound = max(Final lower bound + 1, Base upper bound × toleranceMultiplier)
+* Final lower bound = max(0.1, Base lower bound ÷ toleranceMultiplier)
+* Base upper bound = 400 + (Glass tier − 1) × 200
+* Base lower bound = max(0.1, 50 − (Glass tier − 1) × 10)
+* 最终上限 = max(最终下限 + 1,  基础上限 × toleranceMultiplier )
+* 最终下限 = max(0.1,  基础下限 ÷ toleranceMultiplier )
+* 基础上限 = 400 + (玻璃等级−1) × 200
+* 基础下限 = max(0.1,  50 − (玻璃等级−1) × 10 )
+  event.create('pressure_test', 'multiblock')
+        .machine((holder) => new PressureMultiblockMachine(holder, 1, 1, 1, 2, 1.5))
+        //Builder(holder,maxParallel, durationMultiplier, energyMultiplier, relaxMultiplier, toleranceMultiplier)
+        //Builder(holder,最大并行，时长倍率，能耗倍率，回归倍率，耐压倍率)
+        .rotationState(RotationState.ALL)
+        .appearanceBlock(GTBlocks.CASING_STEEL_SOLID)
+        .recipeType('test_recipetype2')
+        .recipeModifier((machine, recipe) => PressureMultiblockMachine.recipeModifier(machine, recipe), true)
+        .addOutputLimit(ItemRecipeCapability.CAP, 1)
+        .pattern(definition => FactoryBlockPattern.start()
+            .aisle('AAAAAA', 'ACCCCA', 'AAAAAA')
+            .aisle('AAAAAA', 'ADDDDA', 'AAAAAA')
+            .aisle('AAAAAA', 'ACACCA', 'AAAAAA')
+            .aisle('AAA###', 'AKA###', 'AAA###')
+            .where('#', Predicates.any())
+            .where('K', Predicates.controller(Predicates.blocks(definition.get())))
+            .where('C', GTUFPatternPredicates.GlassTier())
+            .where('D', GTUFPatternPredicates.GlassTier())
+            .where('A', GTUFPatternPredicates.UniversalCasingTier().setMinGlobalLimited(40)
+                .or(Predicates.abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
+                .or(Predicates.abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1))
+                .or(Predicates.abilities(PartAbility.INPUT_ENERGY).setExactLimit(1))
+                .or(Predicates.abilities(GTUFPartAbility.PRESSURE).setExactLimit(1)))
+            .build())
+        .model(GTUFModels.createTieredMachineModel(
+            GTCEu.id('block/casings/solid/machine_casing_solid_steel'),
             GTCEu.id('block/multiblock/large_chemical_reactor')))
