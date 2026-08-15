@@ -80,12 +80,14 @@
 == TierElectricParallelMachine
 * Begining from V1.1.0-Beta1 ：energyMultiplier and durationMultiplier are now configurable.
 * 从 V1.1.0-Beta1 开始：能耗倍率和时长倍率可以配置。
+* Begining from V1.1.0-Beta1-Fix1: the voltage-based extra energy consumption multiplier and the voltage-based extra speed multiplier are now configurable.
+* 从 V1.1.0-Beta1-Fix1 开始：电压额外能耗倍率和电压额外加速倍率可以配置。
 * Max_parallels = Math.max(1,parallelMultiplier  * tier)
 * 最大并行数 = Math.max(1,并行倍率 * 电压等级)
      event.create('kjs_tier_parallel', 'multiblock')
-        .machine((holder) => new TierElectricParallelMachine(holder,2,0.5,0.5))
-        //Builder(holder,parallelMultiplier,durationMultiplier,energyMultiplier)
-        //Builder(holder,并行倍率，时长倍率，能耗倍率)
+        .machine((holder) => new TierElectricParallelMachine(holder,2,0.5,0.5,1,1))
+        //Builder(holder,parallelMultiplier,durationMultiplier,energyMultiplier,TierenergyMultiplier(default=1),TierspeedMultiplier（default=1）)
+        //Builder(holder,并行倍率，时长倍率，能耗倍率，电压额外能耗倍率（1=默认），电压额外加速倍率（1=默认）)
         .rotationState(RotationState.ALL)                       
         .appearanceBlock(GCYMBlocks.CASING_INDUSTRIAL_STEAM)    
         .recipeType('forge_hammer')                             
